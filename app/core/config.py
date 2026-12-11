@@ -7,6 +7,8 @@ BASE_DIR=Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     app_name: str = "Enterprise IT Support Agentic RAG Copilot"
     app_env: str = "development"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
     openai_api_key: str = ""
     tavily_api_key: str = ""
     pinecone_api_key: str = ""
