@@ -15,3 +15,4 @@ openai==3.66.0
 pypdf==7.3.1
 python-docx==1.2.0
 python-dotenv==1.2.4
+langchain-groq==1.2.1
