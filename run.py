@@ -1,5 +1,17 @@
-from app.core.config import get_settings
+from app.services.ingestion import chunk_documents, load_file
+from pathlib import Path
+from app.rag.vectorstore import add_documents, get_vectorstore
 
-settings = get_settings()
+docs = load_file(Path("data/sample_kb/company_it_handbook.md"))
 
-print("Application Name:", settings.app_name)
+print(f"Documents loaded: {len(docs)}")
+
+chunks = chunk_documents(docs)
+
+print(f"Chunks generated: {len(chunks)}")
+
+ids = add_documents(chunks)
+
+print(f"Vectors uploaded: {len(ids)}")
+
+print("Document ingestion completed!")
